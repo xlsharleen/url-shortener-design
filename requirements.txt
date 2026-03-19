@@ -1,0 +1,59 @@
+# Requirements
+
+## 1. Functional Requirements
+
+The system should support the following functionalities:
+
+- Redirect a short URL to the original long URL
+- Record click counts for each short URL
+- Ensure click counts are eventually persisted to storage
+- Handle high concurrent access to popular URLs
+
+---
+
+## 2. Non-Functional Requirements
+
+### Performance
+
+- Low latency for redirect requests (critical path)
+- High throughput under concurrent load
+
+### Scalability
+
+- The system should scale horizontally with increasing traffic
+- Should handle traffic spikes and hot keys
+
+### Consistency
+
+- Click counts can be eventually consistent
+- Strong consistency is not required for this use case
+
+### Reliability
+
+- The system should minimize data loss
+- Failures during write-back should be handled carefully
+
+---
+
+## 3. Constraints
+
+- Database writes are expensive under high contention
+- Hot keys (popular URLs) create bottlenecks
+- System should avoid per-request database updates
+
+---
+
+## 4. Design Goals
+
+- Reduce write amplification on database
+- Decouple request latency from persistence
+- Maintain acceptable accuracy of click counts
+- Keep system simple and efficient
+
+---
+
+## 5. Out of Scope
+
+- User authentication
+- URL creation API
+- Advanced analytics (e.g., geo tracking, user behavior)
